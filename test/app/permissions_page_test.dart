@@ -31,7 +31,7 @@ void main() {
         tester,
         const PermissionsPage(),
         blocs: blocsWith(kinds),
-        size: const Size(360, 2400),
+        size: const Size(360, 4200),
       );
 
       expect(find.text('Para o Vigi cuidar de você'), findsOneWidget);
@@ -52,6 +52,27 @@ void main() {
       );
     });
 
+    testWidgets('SMS pendente ensina a liberar "configurações restritas"', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        const PermissionsPage(),
+        blocs: blocsWith(const [HealthIssue.smsDenied]),
+        size: const Size(360, 4200),
+      );
+      expect(find.textContaining('Permitir configurações restritas'), findsOne);
+
+      // Com o SMS permitido, a dica some.
+      await pumpApp(
+        tester,
+        const PermissionsPage(),
+        blocs: blocsWith(const []),
+        size: const Size(360, 4200),
+      );
+      expect(find.textContaining('configurações restritas'), findsNothing);
+    });
+
     testWidgets('nada é pedido sem a pessoa tocar', (tester) async {
       final blocs = await pumpApp(
         tester,
@@ -67,7 +88,7 @@ void main() {
         tester,
         const PermissionsPage(),
         blocs: blocsWith(const [HealthIssue.notificationsBlocked]),
-        size: const Size(360, 2400),
+        size: const Size(360, 4200),
       );
 
       expect(find.text('Permitido'), findsNWidgets(kinds.length - 1));
@@ -86,7 +107,7 @@ void main() {
         tester,
         const PermissionsPage(),
         blocs: blocsWith(const [HealthIssue.smsDenied]),
-        size: const Size(360, 2400),
+        size: const Size(360, 4200),
       );
       final card = tester.widget<Container>(
         find
@@ -144,7 +165,7 @@ void main() {
         tester,
         const PermissionsPage(),
         blocs: blocsWith(kinds),
-        size: const Size(360, 2400),
+        size: const Size(360, 4200),
       );
       for (final kind in kinds) {
         final label = kind.permissionAction;

@@ -60,6 +60,15 @@ extension HealthIssueCopy on HealthIssue {
     HealthIssue.noContacts || HealthIssue.offline => '',
   };
 
+  /// Ajuda extra para quando o Android bloqueia a permissão. Vazio se não há.
+  String get permissionHint => switch (this) {
+    HealthIssue.smsDenied =>
+      'Se o Android bloquear, abra os ajustes do Vigi, toque nos três '
+          'pontinhos (⋮) e em "Permitir configurações restritas". Depois '
+          'volte e permita o SMS.',
+    _ => '',
+  };
+
   /// Botão da tela "Permissões": verbo + objeto, dizendo o que acontece.
   String get permissionAction => switch (this) {
     HealthIssue.notificationsBlocked => 'Permitir notificações',

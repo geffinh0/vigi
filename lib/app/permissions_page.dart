@@ -251,6 +251,15 @@ class _PermissionCard extends StatelessWidget {
                         issue.permissionPurpose,
                         style: AppTypography.bodyMedium.copyWith(color: muted),
                       ),
+                      if (!granted && issue.permissionHint.isNotEmpty) ...[
+                        const SizedBox(height: VigiSpace.x2),
+                        Text(
+                          issue.permissionHint,
+                          style: AppTypography.bodyMedium.copyWith(
+                            color: muted,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),

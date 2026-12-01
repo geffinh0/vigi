@@ -164,9 +164,17 @@ void main() {
     );
 
     test('SMS: pede só o SMS', () async {
-      await build().fix(HealthIssue.smsDenied);
+      expect(await build().fix(HealthIssue.smsDenied), isTrue);
       verify(() => dispatcher.requestSmsPermission()).called(1);
       verifyNever(() => dispatcher.ensurePermissions());
+      expect(nativeCalls, isEmpty);
+    });
+
+    test('SMS bloqueado (app fora da Play Store): abre os ajustes do app, onde '
+        'está "Permitir configurações restritas"', () async {
+      when(() => dispatcher.hasSmsPermission()).thenAnswer((_) async => false);
+      expect(await build().fix(HealthIssue.smsDenied), isFalse);
+      expect(nativeCalls, ['openAppSettings']);
     });
 
     test('alarmes exatos: abre a tela do sistema', () async {

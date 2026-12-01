@@ -177,7 +177,14 @@ class SystemHealthServiceImpl implements SystemHealthService {
           return false;
         case HealthIssue.smsDenied:
           await emergencyDispatcher?.requestSmsPermission();
-          return await emergencyDispatcher?.hasSmsPermission() ?? false;
+          if (await emergencyDispatcher?.hasSmsPermission() ?? false) {
+            return true;
+          }
+          // Apps instalados por APK (fora da Play Store) têm o SMS bloqueado
+          // pelo Android até a pessoa tocar em "Permitir configurações
+          // restritas" nos ajustes do app: o diálogo nem chega a aparecer.
+          await _openAppSettings();
+          return false;
         case HealthIssue.exactAlarmsDenied:
           return notificationService.requestExactAlarms();
         case HealthIssue.fullScreenDenied:
