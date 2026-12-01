@@ -1,0 +1,16 @@
+# Sobe só o painel, isolado do resto da VPS: projeto, container e rede próprios,
+# e a porta publicada apenas em 127.0.0.1 (quem expõe ao mundo é o seu proxy).
+#
+# Mude a porta, se 8088 já estiver em uso:  VIGI_FAMILIA_PORT=9090 docker compose ...
+name: vigi-familia
+
+services:
+  painel:
+    build:
+      context: ../..
+      dockerfile: deploy/familia/Dockerfile
+    container_name: vigi-familia
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${VIGI_FAMILIA_PORT:-8088}:80"
+    mem_limit: 128m
