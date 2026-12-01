@@ -21,6 +21,11 @@ GoRouter buildRouter(AuthBloc authBloc) {
   return GoRouter(
     initialLocation: '/home',
     refreshListenable: GoRouterRefreshStream(authBloc.stream),
+    // Qualquer endereço que o app não conheça volta para o início, em vez de
+    // mostrar "página não encontrada". O caso real: o Flutter entrega ao
+    // roteador o endereço do toque no widget (`guardiao://confirmar_checkin`),
+    // que é uma ação, não uma tela. A ação em si chega pelo `home_widget`.
+    onException: (context, state, router) => router.go('/home'),
     redirect: (context, state) {
       final authState = authBloc.state;
       final isAuthRoute =
