@@ -1,7 +1,10 @@
-# Sobe só o painel, isolado do resto da VPS: projeto, container e rede próprios,
-# e a porta publicada apenas em 127.0.0.1 (quem expõe ao mundo é o seu proxy).
+# Vigi Família, isolado do resto da VPS: projeto, containers, rede e volume
+# próprios. Não usa as portas 80, 443 nem 8088 (ocupadas por outros projetos) e
+# não toca no proxy que já existe: o HTTPS é do próprio Vigi, na porta 8443.
 #
-# Mude a porta, se 8088 já estiver em uso:  VIGI_FAMILIA_PORT=9090 docker compose ...
+#   cp .env.example .env   (e preencha)
+#   docker compose up -d --build
+#   docker compose down --rmi all --volumes     # remove tudo
 name: vigi-familia
 
 services:
@@ -9,8 +12,27 @@ services:
     build:
       context: ../..
       dockerfile: deploy/familia/Dockerfile
-    container_name: vigi-familia
+    container_name: vigi-familia-painel
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:${VIGI_FAMILIA_PORT:-8088}:80"
     mem_limit: 128m
+
+  https:
+    build:
+      context: .
+      dockerfile: Dockerfile.caddy
+    container_name: vigi-familia-https
+    restart: unless-stopped
+    depends_on:
+      - painel
+    environment:
+      VIGI_DOMAIN: ${VIGI_DOMAIN:?defina VIGI_DOMAIN no .env}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN:?defina DUCKDNS_TOKEN no .env}
+    ports:
+      - "${VIGI_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+    mem_limit: 128m
+
+volumes:
+  certs:

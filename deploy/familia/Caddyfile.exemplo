@@ -1,6 +1,0 @@
-# Se a VPS já tem Caddy: acrescente este bloco ao Caddyfile existente e
-# recarregue (caddy reload). O HTTPS é emitido sozinho.
-seu-nome.duckdns.org {
-    encode gzip
-    reverse_proxy 127.0.0.1:8088
-}

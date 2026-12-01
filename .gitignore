@@ -53,3 +53,4 @@ firebase-service-account.json
 # Caches locais (Kotlin / Supabase CLI)
 android/.kotlin/
 supabase/.temp/
+deploy/familia/.env

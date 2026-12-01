@@ -1,0 +1,11 @@
+# HTTPS do Vigi Família. O certificado vem do Let's Encrypt pelo desafio DNS
+# do DuckDNS: não precisa das portas 80/443 da VPS, que são de outro projeto.
+{$VIGI_DOMAIN} {
+	encode gzip
+	tls {
+		dns duckdns {env.DUCKDNS_TOKEN}
+		propagation_delay 30s
+		resolvers 1.1.1.1 8.8.8.8
+	}
+	reverse_proxy painel:80
+}
