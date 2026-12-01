@@ -1,5 +1,5 @@
 # Vigi Família (painel web) em um container: compila com o Flutter e serve com
-# nginx. Rode a partir da raiz do repositório:
+# nginx. Use o compose, a partir de deploy/familia:
 #   docker compose up -d --build
 
 # ── 1. Compila o painel ───────────────────────────────────────────────────
